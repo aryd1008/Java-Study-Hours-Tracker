@@ -52,4 +52,5 @@ I used ChatGPT to understand date and time concepts that were not covered in CS1
 
 ## Demo
 
-Video link pending.
+https://youtu.be/cFpYtUhzNXs
+
