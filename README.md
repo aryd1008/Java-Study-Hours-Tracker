@@ -1,25 +1,89 @@
 # Java Study Hours Tracker
 
-## About the Project
+A simple Java program that helps students track how much time they spend studying each week.
 
-As a college student, I sometimes find it hard to keep track of how much time I spend studying different subjects. I want to make a simple program that helps students stay organized and understand their study habits better.
+## The Problem
 
-## What the First Version Will Do
+As a college student, I sometimes find it hard to keep track of how much time I spend studying different subjects. This program helps students organize their study sessions and understand their study habits.
 
-The first version of my program will let users enter what subject they studied, the date, and how long they studied. It will save their study sessions so they can look back at them later. Users will also be able to see their total study time for the week and how much time they spent on each subject. The program will ask them to try again if they enter something incorrectly.
+## How It Works
 
-## Future Plans
+The program lets users enter a subject, date and study duration in minutes. It saves each session in a CSV file. It reads that file to calculate the current week's total study hours and hours for each subject. The weekly goal feature lets users enter a target in whole hours and check how much time remains. Weeks start on Monday. Subject names are case-sensitive.
 
-Once the basic program is working, I would like to add weekly study goals, graphs that show study progress, and a way to save weekly summaries.
+![System diagram](docs/system-diagram.svg)
 
-## Tools I Will Use
+## Tech Stack
 
-I will write the program in Java and use Visual Studio Code to work on it. The study information will be kept in a simple CSV file. I will use GitHub to save my work and keep track of the changes I make throughout the project.
+- Java (JDK 21 tested)
+- Java standard library: Scanner, ArrayList, java.io and java.time
+- CSV file storage
+- Visual Studio Code, Git and GitHub
 
-## How I Plan to Build It
+## Setup
 
-I will start by making the main menu and letting users enter study sessions. Next, I will work on saving and reading their information. After that, I will add weekly summaries and test the program to make sure everything works.
+1. Install a Java Development Kit (JDK 21 recommended) and Git.
+2. Open a terminal and check that `java -version`, `javac -version` and `git --version` work.
+3. Run these commands:
 
-## Project Documents
+```bash
+git clone https://github.com/aryd1008/Java-Study-Hours-Tracker.git
+cd Java-Study-Hours-Tracker
+javac StudyHoursTracker.java
+java StudyHoursTracker
+```
 
-My Eisenhower Matrix and system diagram will be included in the `docs` folder.
+No external libraries are needed. The program creates sessions.csv automatically when the first session is saved.
+
+### Example
+
+Use today's date in YYYY-MM-DD format so the session counts toward this week.
+
+```text
+Study Hours Tracker
+1. Log study session
+2. View weekly statistics
+3. Check weekly study goal
+4. Exit
+Enter choice: 1
+Enter subject: CS180
+Enter date (YYYY-MM-DD): [today's date]
+Enter minutes studied: 120
+Session saved!
+```
+
+Select option 2:
+
+```text
+Weekly Statistics
+CS180: 2.00 hours
+Total: 2.00 hours
+```
+
+Select option 3 and enter a goal of 5 hours:
+
+```text
+Weekly Statistics
+CS180: 2.00 hours
+Total: 2.00 hours
+3.00 hours left to reach your goal.
+```
+
+## Roadmap
+
+- [x] Create a main menu
+- [x] Collect and validate study session input
+- [x] Save sessions to a CSV file
+- [x] Read saved sessions
+- [x] Calculate weekly and subject-wise totals
+- [x] Add weekly study goal progress check (Schedule feature)
+- [x] Update system diagram and README
+- [ ] Add graphs showing study progress
+- [ ] Export weekly summaries
+
+## Demo
+
+Video walkthrough link pending.
+
+## Development Notes
+
+The weekly goal is entered each time the user checks progress rather than being permanently stored. The weekly goal feature was developed on the weekly-goal branch and merged into main. The Java code was assisted by ChatGPT and tested locally in an execution environment; the fresh GitHub clone test and personal video walkthrough remain to be completed.
