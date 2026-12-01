@@ -12,7 +12,8 @@ public class StudyHoursTracker {
             System.out.println("\nStudy Hours Tracker");
             System.out.println("1. Log study session");
             System.out.println("2. View weekly statistics");
-            System.out.println("3. Exit");
+            System.out.println("3. Check weekly study goal");
+            System.out.println("4. Exit");
             System.out.print("Enter choice: ");
             String choice = scanner.nextLine();
             if (choice.equals("1")) {
@@ -20,6 +21,8 @@ public class StudyHoursTracker {
             } else if (choice.equals("2")) {
                 weeklyStats();
             } else if (choice.equals("3")) {
+                checkGoal();
+            } else if (choice.equals("4")) {
                 break;
             } else {
                 System.out.println("Invalid choice.");
@@ -104,5 +107,27 @@ public class StudyHoursTracker {
         }
         System.out.printf("Total: %.2f hours%n", total / 60.0);
         return total;
+    }
+    public static void checkGoal() {
+        System.out.print("Enter weekly goal in hours: ");
+        try {
+            int goal = Integer.parseInt(scanner.nextLine());
+            if (goal <= 0) {
+                System.out.println("Goal must be positive.");
+                return;
+            }
+            int total = weeklyStats();
+            if (total < 0) {
+                return;
+            }
+            double remaining = goal - total / 60.0;
+            if (remaining <= 0) {
+                System.out.println("Weekly goal reached!");
+            } else {
+                System.out.printf("%.2f hours left to reach your goal.%n", remaining);
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a whole number.");
+        }
     }
 }
