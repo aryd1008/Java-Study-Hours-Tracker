@@ -48,7 +48,7 @@ Total: 2.00 hours
 
 ## AI Assistance
 
-I used ChatGPT for help with the Java code, including date and time concepts that have not been taught in CS180.
+I used ChatGPT to understand date and time concepts that were not covered in CS180 and for help implementing them in my project.
 
 ## Demo
 
